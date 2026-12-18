@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light" data-mood="pink">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ichi-Igo Studio — Quản lý & Theo dõi Truyện</title>
+  <!-- Google Fonts: Be Vietnam Pro + Nunito + Roboto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Nunito:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'Nunito', 'Roboto', 'Arial', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* =========================================
+       COLOR & THEME SYSTEM (CSS VARIABLES)
+       Light/Dark + 8 Mood Palettes
+       ========================================= */
+    :root {
+      /* Default Light Mode Surfaces */
+      --bg-body: #fdf8fa;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #f9eff4;
+      --bg-surface-hover: #f4e4ec;
+      --border-color: #eedbe4;
+      --border-strong: #dfc2d0;
+      --text-primary: #2d1f26;
+      --text-secondary: #68505c;
+      --text-muted: #937885;
+      --shadow-sm: 0 2px 10px -2px rgba(45, 31, 38, 0.05);
+      --shadow-md: 0 10px 28px -8px rgba(45, 31, 38, 0.1);
+      --shadow-lg: 0 20px 45px -12px rgba(45, 31, 38, 0.16);
+
+      /* Default Mood: Pastel Pink (Hồng pastel) */
+      --accent: #ec7fa9;
+      --accent-hover: #e06394;
+      --accent-soft: #fdebf2;
+      --accent-softer: #fff5f9;
+      --accent-border: #f7c7da;
+      --accent-text: #a63462;
+      --accent-contrast: #ffffff;
+
+      /* Status Semantic Colors */
+      --status-unread-bg: #f1f5f9;
+      --status-unread-text: #475569;
+      --status-reading-bg: #e0f2fe;
+      --status-reading-text: #0369a1;
+      --status-done-bg: #dcfce7;
+      --status-done-text: #15803d;
+      --fav-color: #f43f5e;
+      --r18-bg: #ffe4e6;
+      --r18-text: #be123c;
+      --gen-bg: #e0f2fe;
+      --gen-text: #0369a1;
+    }
+
+    /* Dark Mode Base */
+    [data-theme="dark"] {
+      --bg-body: #141013;
+      --bg-surface: #1e181c;
+      --bg-surface-2: #271f24;
+      --bg-surface-hover: #32272e;
+      --border-color: #362a31;
+      --border-strong: #4a3943;
+      --text-primary: #f6edf2;
+      --text-secondary: #c9b5c0;
+      --text-muted: #967e8b;
+      --shadow-sm: 0 2px 10px -2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 28px -8px rgba(0, 0, 0, 0.48);
+      --shadow-lg: 0 20px 45px -12px rgba(0, 0, 0, 0.65);
+
+      --status-unread-bg: #27303c;
+      --status-unread-text: #cbd5e1;
+      --status-reading-bg: #173046;
+      --status-reading-text: #7dd3fc;
+      --status-done-bg: #153624;
+      --status-done-text: #86efac;
+      --r18-bg: #3f1822;
+      --r18-text: #fda4af;
+      --gen-bg: #162e42;
+      --gen-text: #7dd3fc;
+    }
+
+    /* MOOD: Hồng pastel (Pink - Default) */
+    [data-theme="light"][data-mood="pink"] {
+      --bg-body: #fdf8fa; --bg-surface-2: #f9eff4; --bg-surface-hover: #f4e4ec; --border-color: #eedbe4; --border-strong: #dfc2d0;
+      --accent: #ec7fa9; --accent-hover: #df6192; --accent-soft: #fdebf2; --accent-softer: #fff5f9; --accent-border: #f7c7da; --accent-text: #a63462;
+    }
+    [data-theme="dark"][data-mood="pink"] {
+      --bg-body: #151013; --bg-surface: #1f181c; --bg-surface-2: #281f24; --border-color: #382b32;
+      --accent: #f08cb3; --accent-hover: #f5a6c5; --accent-soft: rgba(240, 140, 179, 0.16); --accent-softer: rgba(240, 140, 179, 0.08); --accent-border: rgba(240, 140, 179, 0.34); --accent-text: #fbcfe0;
+    }
+
+    /* MOOD: Đỏ (Red / Rose) */
+    [data-theme="light"][data-mood="red"] {
+      --bg-body: #fdf8f8; --bg-surface-2: #faefef; --bg-surface-hover: #f4e2e2; --border-color: #eed8d8; --border-strong: #dfbdbd;
+      --accent: #e15b64; --accent-hover: #cc444e; --accent-soft: #fdecee; --accent-softer: #fff5f6; --accent-border: #f5c3c8; --accent-text: #a12631;
+    }
+    [data-theme="dark"][data-mood="red"] {
+      --bg-body: #161010; --bg-surface: #201818; --bg-surface-2: #2a1f1f; --border-color: #3b2a2b;
+      --accent: #ef737b; --accent-hover: #f48e95; --accent-soft: rgba(239, 115, 123, 0.16); --accent-softer: rgba(239, 115, 123, 0.08); --accent-border: rgba(239, 115, 123, 0.34); --accent-text: #fecaca;
+    }
+
+    /* MOOD: Cam (Orange / Peach) */
+    [data-theme="light"][data-mood="orange"] {
+      --bg-body: #fdf9f5; --bg-surface-2: #faf1e8; --bg-surface-hover: #f4e6d8; --border-color: #eeded0; --border-strong: #e0c9b4;
+      --accent: #eb8a54; --accent-hover: #dc7338; --accent-soft: #fef0e6; --accent-softer: #fff8f2; --accent-border: #f7cfb2; --accent-text: #a34717;
+    }
+    [data-theme="dark"][data-mood="orange"] {
+      --bg-body: #16120e; --bg-surface: #201a15; --bg-surface-2: #2b221b; --border-color: #3d3026;
+      --accent: #f4a06d; --accent-hover: #f7b38a; --accent-soft: rgba(244, 160, 109, 0.16); --accent-softer: rgba(244, 160, 109, 0.08); --accent-border: rgba(244, 160, 109, 0.34); --accent-text: #fed7aa;
+    }
+
+    /* MOOD: Vàng (Yellow / Honey) */
+    [data-theme="light"][data-mood="yellow"] {
+      --bg-body: #fdfbf4; --bg-surface-2: #f8f3e3; --bg-surface-hover: #f1e9cf; --border-color: #ebe1c2; --border-strong: #d9cca3;
+      --accent: #d8a229; --accent-hover: #bf8b17; --accent-soft: #fdf5dc; --accent-softer: #fffbee; --accent-border: #f0db98; --accent-text: #855e0a;
+    }
+    [data-theme="dark"][data-mood="yellow"] {
+      --bg-body: #15130d; --bg-surface: #1f1c14; --bg-surface-2: #29251a; --border-color: #3b3424;
+      --accent: #eab949; --accent-hover: #f0c96f; --accent-soft: rgba(234, 185, 73, 0.16); --accent-softer: rgba(234, 185, 73, 0.08); --accent-border: rgba(234, 185, 73, 0.34); --accent-text: #fde68a;
+    }
+
+    /* MOOD: Tím (Purple / Lavender) */
+    [data-theme="light"][data-mood="purple"] {
+      --bg-body: #faf8fd; --bg-surface-2: #f3eef9; --bg-surface-hover: #e9e1f4; --border-color: #e3d9ee; --border-strong: #cfc0e0;
+      --accent: #9b72cf; --accent-hover: #8557c0; --accent-soft: #f2ecfa; --accent-softer: #f8f5fc; --accent-border: #d9c6f0; --accent-text: #5b3391;
+    }
+    [data-theme="dark"][data-mood="purple"] {
+      --bg-body: #131017; --bg-surface: #1c1822; --bg-surface-2: #251f2d; --border-color: #352c40;
+      --accent: #b38ee3; --accent-hover: #c5a8ec; --accent-soft: rgba(179, 142, 227, 0.16); --accent-softer: rgba(179, 142, 227, 0.08); --accent-border: rgba(179, 142, 227, 0.34); --accent-text: #e9d5ff;
+    }
+
+    /* MOOD: Xanh lá (Green / Sage) */
+    [data-theme="light"][data-mood="green"] {
+      --bg-body: #f7fbf8; --bg-surface-2: #ebf4ee; --bg-surface-hover: #deede3; --border-color: #d6e6dc; --border-strong: #bdd6c6;
+      --accent: #52a47a; --accent-hover: #3e8e65; --accent-soft: #e6f5ed; --accent-softer: #f2faf6; --accent-border: #b8e0ca; --accent-text: #1f6642;
+    }
+    [data-theme="dark"][data-mood="green"] {
+      --bg-body: #0e1411; --bg-surface: #161f1b; --bg-surface-2: #1e2a24; --border-color: #2b3c33;
+      --accent: #6ec297; --accent-hover: #8cd1ad; --accent-soft: rgba(110, 194, 151, 0.16); --accent-softer: rgba(110, 194, 151, 0.08); --accent-border: rgba(110, 194, 151, 0.34); --accent-text: #bbf7d0;
+    }
+
+    /* MOOD: Xanh dương (Blue / Sky) */
+    [data-theme="light"][data-mood="blue"] {
+      --bg-body: #f6f9fd; --bg-surface-2: #eaf1fa; --bg-surface-hover: #dde7f5; --border-color: #d5e2f0; --border-strong: #bacde3;
+      --accent: #5894dc; --accent-hover: #3f7ec9; --accent-soft: #e8f2fc; --accent-softer: #f3f8fe; --accent-border: #b9d4f2; --accent-text: #205291;
+    }
+    [data-theme="dark"][data-mood="blue"] {
+      --bg-body: #0e1217; --bg-surface: #161c24; --bg-surface-2: #1e2631; --border-color: #2a3645;
+      --accent: #74acef; --accent-hover: #92bff4; --accent-soft: rgba(116, 172, 239, 0.16); --accent-softer: rgba(116, 172, 239, 0.08); --accent-border: rgba(116, 172, 239, 0.34); --accent-text: #bfdbfe;
+    }
+
+    /* MOOD: Nâu ấm (Warm Brown / Mocha) */
+    [data-theme="light"][data-mood="brown"] {
+      --bg-body: #faf7f4; --bg-surface-2: #f1eae4; --bg-surface-hover: #e7ddd4; --border-color: #e3d7cc; --border-strong: #d1bfa9;
+      --accent: #a67c5c; --accent-hover: #8f6647; --accent-soft: #f4ece6; --accent-softer: #faf5f1; --accent-border: #decab9; --accent-text: #634229;
+    }
+    [data-theme="dark"][data-mood="brown"] {
+      --bg-body: #14110e; --bg-surface: #1d1915; --bg-surface-2: #27211c; --border-color: #382f27;
+      --accent: #c49a78; --accent-hover: #d4b093; --accent-soft: rgba(196, 154, 120, 0.16); --accent-softer: rgba(196, 154, 120, 0.08); --accent-border: rgba(196, 154, 120, 0.34); --accent-text: #ead5c5;
+    }
+
+    /* Global Styling & Smooth Transitions */
+    html, body {
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      font-family: 'Be Vietnam Pro', 'Nunito', 'Roboto', Arial, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .surface {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .surface-2 {
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+      box-shadow: 0 6px 16px -4px var(--accent-border);
+    }
+    .btn-accent:active {
+      transform: scale(0.98);
+    }
+
+    .pill-btn {
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      transition: all 0.18s ease;
+    }
+    .pill-btn:hover {
+      background-color: var(--accent-softer);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+    }
+    .pill-btn.active {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    .story-card:hover {
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .story-link {
+      color: var(--text-primary);
+      transition: color 0.15s ease;
+    }
+    .story-link:hover {
+      color: var(--accent-text);
+    }
+
+    .tag-chip {
+      background-color: var(--accent-softer);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-border);
+      transition: all 0.15s ease;
+    }
+    .tag-chip:hover {
+      background-color: var(--accent-soft);
+    }
+
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Input styling */
+    .app-input {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease;
+    }
+    .app-input::placeholder {
+      color: var(--text-muted);
+    }
+    .app-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+    /* Modal animation */
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-animate { animation: modalFadeIn 0.2s ease-out forwards; }
+
+    /* Toast animation */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-animate { animation: toastIn 0.22s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="sticky top-0 z-30 backdrop-blur-md border-b" style="background-color: color-mix(in srgb, var(--bg-body) 85%, transparent); border-color: var(--border-color);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Logo & Brand -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-sm" style="background-color: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent-text);">
+          <!-- Cute Strawberry + Book SVG Logo -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 6c-4 0-6.5 2.5-6.5 6.2 0 4 3.5 7.8 6.5 8.8 3-1 6.5-4.8 6.5-8.8C18.5 8.5 16 6 12 6z" fill="currentColor" fill-opacity="0.18"/>
+            <path d="M12 6c0-2 1.2-3 2.5-3.5M12 6c0-1.5-1.5-2.5-3-2.5M9.5 6.2L12 8l2.5-1.8"/>
+            <circle cx="9.8" cy="11.5" r="0.6" fill="currentColor"/>
+            <circle cx="14.2" cy="11.5" r="0.6" fill="currentColor"/>
+            <circle cx="12" cy="14.5" r="0.6" fill="currentColor"/>
+            <circle cx="10.2" cy="16.5" r="0.5" fill="currentColor"/>
+            <circle cx="13.8" cy="16.5" r="0.5" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight truncate leading-tight" style="color: var(--text-primary);">
+            Ichi-Igo <span style="color: var(--accent-text);">Studio</span>
+          </h1>
+          <p class="text-[11px] hidden sm:block leading-tight" style="color: var(--text-muted);">
+            Lưu trữ & theo dõi liên kết truyện cá nhân
+          </p>
+        </div>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2">
+        <!-- Mood Color Selector Button -->
+        <div class="relative">
+          <button id="moodBtn" type="button" title="Đổi màu tâm trạng" class="p-2 rounded-xl surface hover:opacity-90 flex items-center gap-1.5 text-xs font-medium cursor-pointer">
+            <span id="currentMoodDot" class="w-3.5 h-3.5 rounded-full border border-white/60 shadow-inner" style="background-color: var(--accent);"></span>
+            <span class="hidden md:inline" style="color: var(--text-secondary);">Màu sắc</span>
+          </button>
+          <!-- Mood Popover -->
+          <div id="moodPopover" class="hidden absolute right-0 mt-2 w-60 p-3 rounded-2xl surface z-50" style="box-shadow: var(--shadow-lg);">
+            <div class="text-xs font-semibold mb-2.5 px-1" style="color: var(--text-secondary);">Chọn màu tâm trạng</div>
+            <div class="grid grid-cols-2 gap-1.5" id="moodGrid">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Light / Dark Toggle -->
+        <button id="themeToggle" type="button" title="Chuyển sáng / tối" class="p-2 rounded-xl surface hover:opacity-90 cursor-pointer" style="color: var(--text-secondary);">
+          <svg id="sunIcon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <!-- Backup / Data Menu -->
+        <div class="relative">
+          <button id="dataBtn" type="button" title="Sao lưu & Dữ liệu" class="p-2 rounded-xl surface hover:opacity-90 cursor-pointer" style="color: var(--text-secondary);">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>
+            </svg>
+          </button>
+          <div id="dataPopover" class="hidden absolute right-0 mt-2 w-52 p-2 rounded-2xl surface z-50" style="box-shadow: var(--shadow-lg);">
+            <button id="exportBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium flex items-center gap-2 hover:opacity-80 cursor-pointer" style="color: var(--text-primary); background: transparent;" onmouseover="this.style.background='var(--bg-surface-2)'" onmouseout="this.style.background='transparent'">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Xuất file JSON (Sao lưu)
+            </button>
+            <label class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium flex items-center gap-2 cursor-pointer" style="color: var(--text-primary);" onmouseover="this.style.background='var(--bg-surface-2)'" onmouseout="this.style.background='transparent'">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Nhập file JSON (Khôi phục)
+              <input id="importInput" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+            <div class="my-1 border-t" style="border-color: var(--border-color);"></div>
+            <button id="clearAllBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium flex items-center gap-2 cursor-pointer text-rose-500" onmouseover="this.style.background='var(--r18-bg)'" onmouseout="this.style.background='transparent'">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6m4-6v6"/></svg>
+              Xóa toàn bộ dữ liệu
+            </button>
+          </div>
+        </div>
+
+        <!-- Add Story Primary Button -->
+        <button id="addStoryBtn" type="button" class="btn-accent px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 cursor-pointer shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Thêm truyện</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
+
+    <!-- Stats Strip -->
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="statsBar">
+      <div class="surface rounded-2xl px-4 py-3 flex items-center justify-between">
+        <div>
+          <div class="text-[11px] font-medium" style="color: var(--text-muted);">Tổng số truyện</div>
+          <div class="text-xl font-bold mt-0.5" id="statTotal">0</div>
+        </div>
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-text);">
+          <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </div>
+      </div>
+      <div class="surface rounded-2xl px-4 py-3 flex items-center justify-between">
+        <div>
+          <div class="text-[11px] font-medium" style="color: var(--text-muted);">Tổng số từ</div>
+          <div class="text-xl font-bold mt-0.5" id="statWords">0</div>
+        </div>
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-text);">
+          <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+      </div>
+      <div class="surface rounded-2xl px-4 py-3 flex items-center justify-between">
+        <div>
+          <div class="text-[11px] font-medium" style="color: var(--text-muted);">Yêu thích</div>
+          <div class="text-xl font-bold mt-0.5" id="statFav">0</div>
+        </div>
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background: var(--r18-bg); color: var(--fav-color);">
+          <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+      </div>
+      <div class="surface rounded-2xl px-4 py-3 flex items-center justify-between">
+        <div>
+          <div class="text-[11px] font-medium" style="color: var(--text-muted);">Hoàn thành</div>
+          <div class="text-xl font-bold mt-0.5" id="statDone">0</div>
+        </div>
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background: var(--status-done-bg); color: var(--status-done-text);">
+          <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary Section Tabs (All / General / R18) + Word-Count Tiers -->
+    <section class="surface rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <!-- Rating Tabs -->
+        <div class="inline-flex p-1 rounded-xl surface-2 self-start" id="ratingTabs">
+          <button type="button" data-rating="all" class="rating-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold cursor-pointer transition-all">
+            Tất cả <span class="ml-1 opacity-75 text-[11px]" id="countRatingAll">0</span>
+          </button>
+          <button type="button" data-rating="General" class="rating-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold cursor-pointer transition-all">
+            General <span class="ml-1 opacity-75 text-[11px]" id="countRatingGeneral">0</span>
+          </button>
+          <button type="button" data-rating="R18" class="rating-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold cursor-pointer transition-all">
+            R18 <span class="ml-1 opacity-75 text-[11px]" id="countRatingR18">0</span>
+          </button>
+        </div>
+
+        <!-- View Mode & Sort -->
+        <div class="flex items-center gap-2 self-end md:self-auto">
+          <select id="sortSelect" class="app-input rounded-xl px-3 py-1.5 text-xs font-medium cursor-pointer">
+            <option value="newest">Mới thêm nhất</option>
+            <option value="oldest">Cũ nhất</option>
+            <option value="words-desc">Số từ: Cao → Thấp</option>
+            <option value="words-asc">Số từ: Thấp → Cao</option>
+            <option value="title-asc">Tên truyện: A → Z</option>
+          </select>
+          <div class="inline-flex p-1 rounded-xl surface-2">
+            <button id="viewGridBtn" type="button" title="Dạng thẻ lưới" class="p-1.5 rounded-lg cursor-pointer transition-all">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            </button>
+            <button id="viewListBtn" type="button" title="Dạng danh sách gọn" class="p-1.5 rounded-lg cursor-pointer transition-all">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Word-count Tiers (4 mốc + Tất cả) -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-[11px] font-semibold uppercase tracking-wide mr-1" style="color: var(--text-muted);">Số từ:</span>
+        <button type="button" data-tier="all" class="tier-btn pill-btn active px-3 py-1.5 rounded-full text-xs cursor-pointer">Tất cả độ dài</button>
+        <button type="button" data-tier="under2k" class="tier-btn pill-btn px-3 py-1.5 rounded-full text-xs cursor-pointer">Dưới 2.000 từ</button>
+        <button type="button" data-tier="under5k" class="tier-btn pill-btn px-3 py-1.5 rounded-full text-xs cursor-pointer">Dưới 5.000 từ</button>
+        <button type="button" data-tier="under10k" class="tier-btn pill-btn px-3 py-1.5 rounded-full text-xs cursor-pointer">Dưới 10.000 từ</button>
+        <button type="button" data-tier="over10k" class="tier-btn pill-btn px-3 py-1.5 rounded-full text-xs cursor-pointer">Trên 10.000 từ</button>
+      </div>
+
+      <!-- Status Filter Chips with Cute Icons -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-[11px] font-semibold uppercase tracking-wide mr-1" style="color: var(--text-muted);">Trạng thái:</span>
+        <button type="button" data-status="all" class="status-btn pill-btn active px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z"/></svg>
+          Tất cả trạng thái
+        </button>
+        <button type="button" data-status="favorite" class="status-btn pill-btn px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-rose-500" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          Chỉ truyện yêu thích
+        </button>
+        <button type="button" data-status="unread" class="status-btn pill-btn px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          Chưa đọc
+        </button>
+        <button type="button" data-status="reading" class="status-btn pill-btn px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          Đang đọc
+        </button>
+        <button type="button" data-status="done" class="status-btn pill-btn px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Hoàn thành
+        </button>
+      </div>
+
+      <!-- Search + Tag Filter + Clear Button -->
+      <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="searchInput" type="text" placeholder="Tìm theo tên truyện, tag, hoặc tóm tắt..." class="app-input w-full rounded-xl pl-10 pr-4 py-2 text-sm" />
+        </div>
+        <select id="tagFilterSelect" class="app-input rounded-xl px-3.5 py-2 text-sm sm:w-52 cursor-pointer">
+          <option value="">Tất cả tag</option>
+        </select>
+        <button id="clearFiltersBtn" type="button" class="hidden pill-btn px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap cursor-pointer">
+          Xóa bộ lọc
+        </button>
+      </div>
+    </section>
+
+    <!-- Result Info Line -->
+    <div class="flex items-center justify-between px-1">
+      <p class="text-xs font-medium" style="color: var(--text-muted);" id="resultCountText">Hiển thị 0 truyện</p>
+      <div id="activeTagBadge" class="hidden items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full tag-chip">
+        <span>Tag: <strong id="activeTagName"></strong></span>
+        <button id="removeActiveTagBtn" type="button" class="hover:opacity-70 cursor-pointer font-bold">×</button>
+      </div>
+    </div>
+
+    <!-- Story Cards Container -->
+    <section id="storiesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <!-- Rendered dynamically by JS -->
+    </section>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden surface rounded-2xl p-10 text-center space-y-3">
+      <div class="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-text);">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      </div>
+      <h3 class="text-base font-bold">Chưa tìm thấy truyện nào</h3>
+      <p class="text-sm max-w-md mx-auto" style="color: var(--text-muted);">
+        Hãy thử thay đổi bộ lọc, từ khóa tìm kiếm hoặc nhấn nút "Thêm truyện" để lưu liên kết truyện mới nhé.
+      </p>
+      <div class="pt-1 flex items-center justify-center gap-2">
+        <button id="emptyClearBtn" type="button" class="pill-btn px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">Xóa bộ lọc</button>
+        <button id="emptyAddBtn" type="button" class="btn-accent px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">+ Thêm truyện mới</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 text-center text-xs" style="color: var(--text-muted);">
+    Ichi-Igo Studio • Dữ liệu được lưu trữ an toàn ngay trên trình duyệt của bạn (localStorage).
+  </footer>
+
+  <!-- ===================== ADD / EDIT MODAL ===================== -->
+  <div id="storyModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background-color: rgba(15, 10, 14, 0.55); backdrop-filter: blur(4px);">
+    <div class="surface modal-animate rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-5 sm:p-6 space-y-4" style="box-shadow: var(--shadow-lg);">
+      <div class="flex items-center justify-between">
+        <h2 id="modalTitle" class="text-lg font-bold">Thêm truyện mới</h2>
+        <button id="closeModalBtn" type="button" class="p-1.5 rounded-xl surface-2 hover:opacity-80 cursor-pointer" style="color: var(--text-secondary);">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <form id="storyForm" class="space-y-3.5">
+        <input type="hidden" id="storyId" />
+
+        <div>
+          <label for="inputTitle" class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Tên truyện <span class="text-rose-500">*</span></label>
+          <input id="inputTitle" type="text" required placeholder="VD: Ngày mưa dưới hiên trà" class="app-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+        </div>
+
+        <div>
+          <label for="inputUrl" class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Link truyện (URL) <span class="text-rose-500">*</span></label>
+          <input id="inputUrl" type="text" required placeholder="https://archiveofourown.org/works/..." class="app-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="inputRating" class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Phân loại</label>
+            <select id="inputRating" class="app-input w-full rounded-xl px-3.5 py-2.5 text-sm cursor-pointer">
+              <option value="General">General</option>
+              <option value="R18">R18</option>
+            </select>
+          </div>
+          <div>
+            <label for="inputWords" class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Số từ</label>
+            <input id="inputWords" type="number" min="0" step="1" placeholder="VD: 3500" class="app-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+            <p id="tierPreview" class="text-[11px] mt-1" style="color: var(--text-muted);">Mốc: Dưới 2.000 từ</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+          <div>
+            <label for="inputStatus" class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Trạng thái đọc</label>
+            <select id="inputStatus" class="app-input w-full rounded-xl px-3.5 py-2.5 text-sm cursor-pointer">
+              <option value="unread">Chưa đọc</option>
+              <option value="reading">Đang đọc</option>
+              <option value="done">Hoàn thành</option>
+            </select>
+          </div>
+          <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl surface-2 cursor-pointer select-none">
+            <input id="inputFavorite" type="checkbox" class="w-4 h-4 accent-rose-500 rounded cursor-pointer" />
+            <span class="text-xs font-semibold" style="color: var(--text-primary);">Đánh dấu yêu thích</span>
+          </label>
+        </div>
+
+        <div>
+          <label for="inputTags" class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Tag (ngăn cách bởi dấu phẩy)</label>
+          <input id="inputTags" type="text" placeholder="VD: Fluff, Slow Burn, Slice of Life, HE" class="app-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+        </div>
+
+        <div>
+          <label for="inputSummary" class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Tóm tắt ngắn</label>
+          <textarea id="inputSummary" rows="3" placeholder="Ghi chú ngắn gọn nội dung hoặc ấn tượng của bạn về truyện..." class="app-input w-full rounded-xl px-3.5 py-2.5 text-sm resize-y"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="cancelModalBtn" type="button" class="pill-btn px-4 py-2 rounded-xl text-sm font-medium cursor-pointer">Hủy</button>
+          <button type="submit" class="btn-accent px-5 py-2 rounded-xl text-sm font-semibold cursor-pointer">Lưu truyện</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== CUSTOM CONFIRM MODAL ===================== -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background-color: rgba(15, 10, 14, 0.55); backdrop-filter: blur(4px);">
+    <div class="surface modal-animate rounded-3xl w-full max-w-sm p-5 space-y-4" style="box-shadow: var(--shadow-lg);">
+      <h3 id="confirmTitle" class="text-base font-bold">Xác nhận xóa</h3>
+      <p id="confirmMessage" class="text-sm" style="color: var(--text-secondary);">Bạn có chắc chắn muốn thực hiện thao tác này?</p>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button id="confirmCancelBtn" type="button" class="pill-btn px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">Hủy</button>
+        <button id="confirmOkBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-500 hover:bg-rose-600 text-white cursor-pointer transition-colors">Xóa ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    /* =========================================
+       ICHI-IGO STUDIO APPLICATION LOGIC
+       ========================================= */
+    const STORAGE_KEY = 'ichi_igo_studio_stories_v1';
+    const THEME_KEY = 'ichi_igo_studio_theme_v1';
+    const MOOD_KEY = 'ichi_igo_studio_mood_v1';
+
+    const MOODS = [
+      { id: 'pink', label: 'Hồng pastel', color: '#ec7fa9' },
+      { id: 'red', label: 'Đỏ', color: '#e15b64' },
+      { id: 'orange', label: 'Cam', color: '#eb8a54' },
+      { id: 'yellow', label: 'Vàng', color: '#d8a229' },
+      { id: 'purple', label: 'Tím', color: '#9b72cf' },
+      { id: 'green', label: 'Xanh lá', color: '#52a47a' },
+      { id: 'blue', label: 'Xanh dương', color: '#5894dc' },
+      { id: 'brown', label: 'Nâu ấm', color: '#a67c5c' }
+    ];
+
+    const SAMPLE_STORIES = [
+      {
+        id: 'sample-1',
+        title: 'Chiều mưa bên tiệm bánh dâu',
+        url: 'https://archiveofourown.org/',
+        rating: 'General',
+        wordCount: 1650,
+        status: 'done',
+        favorite: true,
+        tags: ['Fluff', 'Slice of Life', 'Chữa lành'],
+        summary: 'Một buổi chiều mưa rả rích, hai người xa lạ tình cờ trú mưa trong tiệm bánh nhỏ và chia sẻ một chiếc bánh dâu ấm nóng.',
+        createdAt: Date.now() - 86400000 * 6
+      },
+      {
+        id: 'sample-2',
+        title: 'Bức thư gửi mùa đông năm ấy',
+        url: 'https://archiveofourown.org/',
+        rating: 'General',
+        wordCount: 4200,
+        status: 'reading',
+        favorite: false,
+        tags: ['Slow Burn', 'Học đường', 'Nostalgia'],
+        summary: 'Mười năm sau khi rời khỏi thị trấn nhỏ, cô tìm thấy phong thư chưa kịp gửi kẹp trong cuốn sách cũ nơi góc thư viện.',
+        createdAt: Date.now() - 86400000 * 5
+      },
+      {
+        id: 'sample-3',
+        title: 'Hành trình qua những vì sao lặng lẽ',
+        url: 'https://archiveofourown.org/',
+        rating: 'General',
+        wordCount: 14800,
+        status: 'unread',
+        favorite: true,
+        tags: ['Fantasy', 'Adventure', 'HE'],
+        summary: 'Chuyến phiêu lưu dài kỳ của hai kẻ lữ hành đi tìm mảnh bản đồ bị thất lạc giữa vùng biển mây trắng xóa.',
+        createdAt: Date.now() - 86400000 * 4
+      },
+      {
+        id: 'sample-4',
+        title: 'Ánh nến lúc nửa đêm',
+        url: 'https://archiveofourown.org/',
+        rating: 'R18',
+        wordCount: 1850,
+        status: 'done',
+        favorite: false,
+        tags: ['Oneshot', 'Romance', 'Đêm khuya'],
+        summary: 'Sau buổi tiệc kéo dài, cả hai trở về căn hộ yên tĩnh chỉ còn ánh nến vàng nhạt và những lời thì thầm chân thành.',
+        createdAt: Date.now() - 86400000 * 3
+      },
+      {
+        id: 'sample-5',
+        title: 'Vị đắng của rượu vang đỏ',
+        url: 'https://archiveofourown.org/',
+        rating: 'R18',
+        wordCount: 7400,
+        status: 'reading',
+        favorite: true,
+        tags: ['Angst', 'Reunion', 'Mature'],
+        summary: 'Cuộc tái ngộ bất ngờ sau ba năm xa cách kéo theo bao cảm xúc dồn nén, vừa trách móc lại vừa chẳng thể buông tay.',
+        createdAt: Date.now() - 86400000 * 2
+      },
+      {
+        id: 'sample-6',
+        title: 'Hợp đồng lúc bình minh',
+        url: 'https://archiveofourown.org/',
+        rating: 'R18',
+        wordCount: 12600,
+        status: 'unread',
+        favorite: false,
+        tags: ['Hiện đại', 'Drama', 'Slow Burn'],
+        summary: 'Một bản thỏa thuận tưởng chừng lạnh lùng dần trở thành sợi dây gắn kết khó gỡ giữa hai con người đầy kiêu hãnh.',
+        createdAt: Date.now() - 86400000 * 1
+      }
+    ];
+
+    // App State
+    let stories = [];
+    let filters = {
+      rating: 'all',     // all | General | R18
+      tier: 'all',       // all | under2k | under5k | under10k | over10k
+      status: 'all',     // all | favorite | unread | reading | done
+      search: '',
+      tag: '',
+      sort: 'newest'
+    };
+    let viewMode = 'grid'; // grid | list
+    let expandedSummaries = new Set();
+    let confirmCallback = null;
+
+    // Utilities
+    function getWordTier(words) {
+      const n = Number(words) || 0;
+      if (n < 2000) return { key: 'under2k', label: 'Dưới 2.000 từ' };
+      if (n < 5000) return { key: 'under5k', label: 'Dưới 5.000 từ' };
+      if (n < 10000) return { key: 'under10k', label: 'Dưới 10.000 từ' };
+      return { key: 'over10k', label: 'Trên 10.000 từ' };
+    }
+
+    function formatNumber(num) {
+      return (Number(num) || 0).toLocaleString('vi-VN');
+    }
+
+    function normalizeUrl(raw) {
+      const trimmed = (raw || '').trim();
+      if (!trimmed) return '#';
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return 'https://' + trimmed;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'toast-animate pointer-events-auto px-4 py-2.5 rounded-2xl text-xs font-semibold surface flex items-center gap-2';
+      el.style.boxShadow = 'var(--shadow-md)';
+      el.style.borderColor = 'var(--accent-border)';
+      el.innerHTML = `<span class="w-2 h-2 rounded-full shrink-0" style="background: var(--accent);"></span><span>${escapeHtml(message)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        el.style.transition = 'all 0.2s ease';
+        setTimeout(() => el.remove(), 220);
+      }, 2400);
+    }
+
+    function saveStories() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stories));
+      } catch (e) {
+        showToast('Không thể lưu dữ liệu (bộ nhớ đầy).');
+      }
+    }
+
+    function loadStories() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            stories = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        console.error(e);
+      }
+      stories = [...SAMPLE_STORIES];
+      saveStories();
+    }
+
+    // Theme & Mood
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem(THEME_KEY, theme);
+      const isDark = theme === 'dark';
+      document.getElementById('sunIcon').classList.toggle('hidden', !isDark);
+      document.getElementById('moonIcon').classList.toggle('hidden', isDark);
+    }
+
+    function applyMood(moodId) {
+      document.documentElement.setAttribute('data-mood', moodId);
+      localStorage.setItem(MOOD_KEY, moodId);
+      renderMoodGrid();
+    }
+
+    function renderMoodGrid() {
+      const current = document.documentElement.getAttribute('data-mood') || 'pink';
+      const grid = document.getElementById('moodGrid');
+      grid.innerHTML = MOODS.map(m => `
+        <button type="button" data-mood-pick="${m.id}" class="flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-medium cursor-pointer transition-all border ${m.id === current ? 'font-semibold' : ''}"
+          style="background: ${m.id === current ? 'var(--accent-soft)' : 'transparent'}; border-color: ${m.id === current ? 'var(--accent)' : 'transparent'}; color: var(--text-primary);">
+          <span class="w-3.5 h-3.5 rounded-full shrink-0 border border-black/10" style="background: ${m.color};"></span>
+          <span class="truncate">${m.label}</span>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('[data-mood-pick]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyMood(btn.dataset.moodPick);
+          document.getElementById('moodPopover').classList.add('hidden');
+          const label = MOODS.find(x => x.id === btn.dataset.moodPick)?.label || '';
+          showToast(`Đã đổi màu tâm trạng: ${label}`);
+        });
+      });
+    }
+
+    // Status meta helper
+    function getStatusMeta(status) {
+      if (status === 'reading') {
+        return {
+          label: 'Đang đọc',
+          bg: 'var(--status-reading-bg)',
+          color: 'var(--status-reading-text)',
+          icon: `<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`
+        };
+      }
+      if (status === 'done') {
+        return {
+          label: 'Hoàn thành',
+          bg: 'var(--status-done-bg)',
+          color: 'var(--status-done-text)',
+          icon: `<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`
+        };
+      }
+      return {
+        label: 'Chưa đọc',
+        bg: 'var(--status-unread-bg)',
+        color: 'var(--status-unread-text)',
+        icon: `<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`
+      };
+    }
+
+    // Copy to clipboard helper (iFrame safe)
+    function copyLink(url) {
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Đã sao chép liên kết!');
+      } catch (e) {
+        showToast('Không thể sao chép liên kết.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Confirm modal helper
+    function openConfirm(title, message, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      confirmCallback = onConfirm;
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    // Update stats & tag dropdown
+    function updateStatsAndTags() {
+      const total = stories.length;
+      const genCount = stories.filter(s => s.rating === 'General').length;
+      const r18Count = stories.filter(s => s.rating === 'R18').length;
+      const favCount = stories.filter(s => s.favorite).length;
+      const doneCount = stories.filter(s => s.status === 'done').length;
+      const totalWords = stories.reduce((sum, s) => sum + (Number(s.wordCount) || 0), 0);
+
+      document.getElementById('statTotal').textContent = formatNumber(total);
+      document.getElementById('statWords').textContent = formatNumber(totalWords);
+      document.getElementById('statFav').textContent = formatNumber(favCount);
+      document.getElementById('statDone').textContent = formatNumber(doneCount);
+
+      document.getElementById('countRatingAll').textContent = total;
+      document.getElementById('countRatingGeneral').textContent = genCount;
+      document.getElementById('countRatingR18').textContent = r18Count;
+
+      // Update unique tag options
+      const tagMap = new Map();
+      stories.forEach(s => {
+        (s.tags || []).forEach(t => {
+          const clean = t.trim();
+          if (clean) tagMap.set(clean, (tagMap.get(clean) || 0) + 1);
+        });
+      });
+      const sortedTags = Array.from(tagMap.entries()).sort((a, b) => b[1] - a[1]);
+      const select = document.getElementById('tagFilterSelect');
+      const currentTag = filters.tag;
+      select.innerHTML = `<option value="">Tất cả tag (${sortedTags.length})</option>` +
+        sortedTags.map(([tag, count]) => `<option value="${escapeHtml(tag)}" ${tag === currentTag ? 'selected' : ''}>#${escapeHtml(tag)} (${count})</option>`).join('');
+    }
+
+    function updateFilterUI() {
+      // Rating tabs
+      document.querySelectorAll('.rating-tab').forEach(btn => {
+        const active = btn.dataset.rating === filters.rating;
+        btn.style.backgroundColor = active ? 'var(--bg-surface)' : 'transparent';
+        btn.style.color = active ? 'var(--accent-text)' : 'var(--text-secondary)';
+        btn.style.boxShadow = active ? 'var(--shadow-sm)' : 'none';
+      });
+
+      // Tiers
+      document.querySelectorAll('.tier-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tier === filters.tier);
+      });
+
+      // Statuses
+      document.querySelectorAll('.status-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.status === filters.status);
+      });
+
+      // View toggle buttons
+      const gridBtn = document.getElementById('viewGridBtn');
+      const listBtn = document.getElementById('viewListBtn');
+      gridBtn.style.backgroundColor = viewMode === 'grid' ? 'var(--bg-surface)' : 'transparent';
+      gridBtn.style.color = viewMode === 'grid' ? 'var(--accent-text)' : 'var(--text-muted)';
+      listBtn.style.backgroundColor = viewMode === 'list' ? 'var(--bg-surface)' : 'transparent';
+      listBtn.style.color = viewMode === 'list' ? 'var(--accent-text)' : 'var(--text-muted)';
+
+      // Active tag badge
+      const activeTagBadge = document.getElementById('activeTagBadge');
+      if (filters.tag) {
+        activeTagBadge.classList.remove('hidden');
+        activeTagBadge.classList.add('inline-flex');
+        document.getElementById('activeTagName').textContent = '#' + filters.tag;
+      } else {
+        activeTagBadge.classList.add('hidden');
+        activeTagBadge.classList.remove('inline-flex');
+      }
+
+      // Clear button visibility
+      const hasFilters = filters.rating !== 'all' || filters.tier !== 'all' || filters.status !== 'all' || filters.search.trim() !== '' || filters.tag !== '';
+      document.getElementById('clearFiltersBtn').classList.toggle('hidden', !hasFilters);
+    }
+
+    function getFilteredStories() {
+      const q = filters.search.trim().toLowerCase();
+      return stories
+        .filter(s => {
+          if (filters.rating !== 'all' && s.rating !== filters.rating) return false;
+          if (filters.tier !== 'all' && getWordTier(s.wordCount).key !== filters.tier) return false;
+          if (filters.status === 'favorite' && !s.favorite) return false;
+          if (['unread', 'reading', 'done'].includes(filters.status) && s.status !== filters.status) return false;
+          if (filters.tag && !(s.tags || []).includes(filters.tag)) return false;
+          if (q) {
+            const haystack = `${s.title} ${(s.tags || []).join(' ')} ${s.summary || ''}`.toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => {
+          if (filters.sort === 'oldest') return (a.createdAt || 0) - (b.createdAt || 0);
+          if (filters.sort === 'words-desc') return (Number(b.wordCount) || 0) - (Number(a.wordCount) || 0);
+          if (filters.sort === 'words-asc') return (Number(a.wordCount) || 0) - (Number(b.wordCount) || 0);
+          if (filters.sort === 'title-asc') return (a.title || '').localeCompare(b.title || '', 'vi');
+          return (b.createdAt || 0) - (a.createdAt || 0);
+        });
+    }
+
+    function renderStories() {
+      updateStatsAndTags();
+      updateFilterUI();
+
+      const filtered = getFilteredStories();
+      const container = document.getElementById('storiesContainer');
+      const emptyState = document.getElementById('emptyState');
+
+      document.getElementById('resultCountText').textContent = `Hiển thị ${filtered.length} / ${stories.length} truyện`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        container.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      container.classList.remove('hidden');
+
+      if (viewMode === 'grid') {
+        container.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4';
+      } else {
+        container.className = 'flex flex-col gap-3';
+      }
+
+      container.innerHTML = filtered.map(s => {
+        const tier = getWordTier(s.wordCount);
+        const st = getStatusMeta(s.status);
+        const safeUrl = normalizeUrl(s.url);
+        const isExpanded = expandedSummaries.has(s.id);
+        const hasLongSummary = (s.summary || '').length > 140;
+        const ratingBadgeStyle = s.rating === 'R18'
+          ? 'background: var(--r18-bg); color: var(--r18-text);'
+          : 'background: var(--gen-bg); color: var(--gen-text);';
+
+        const tagsHtml = (s.tags || []).length
+          ? (s.tags || []).map(t => `<button type="button" data-tag-click="${escapeHtml(t)}" class="tag-chip text-[11px] font-medium px-2.5 py-0.5 rounded-full cursor-pointer">#${escapeHtml(t)}</button>`).join('')
+          : `<span class="text-[11px] italic" style="color: var(--text-muted);">Chưa có tag</span>`;
+
+        const summaryHtml = s.summary
+          ? `<p class="text-[13px] leading-relaxed ${isExpanded ? '' : 'line-clamp-3'}" style="color: var(--text-secondary);">${escapeHtml(s.summary)}</p>
+             ${hasLongSummary ? `<button type="button" data-expand-id="${s.id}" class="text-[11px] font-semibold mt-1 cursor-pointer hover:underline" style="color: var(--accent-text);">${isExpanded ? 'Thu gọn' : 'Xem thêm'}</button>` : ''}`
+          : `<p class="text-xs italic" style="color: var(--text-muted);">Chưa có tóm tắt cho truyện này.</p>`;
+
+        if (viewMode === 'list') {
+          return `
+            <article class="surface story-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0 flex-1 space-y-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider" style="${ratingBadgeStyle}">${escapeHtml(s.rating)}</span>
+                  <span class="text-[11px] font-medium px-2 py-0.5 rounded-full surface-2" style="color: var(--text-secondary);">${formatNumber(s.wordCount)} từ</span>
+                  <span class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full" style="background: ${st.bg}; color: ${st.color};">${st.icon}${st.label}</span>
+                </div>
+                <div class="flex items-start gap-2">
+                  <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="story-link text-base font-bold leading-snug inline-flex items-center gap-1.5 group">
+                    <span>${escapeHtml(s.title)}</span>
+                    <svg class="w-3.5 h-3.5 shrink-0 opacity-50 group-hover:opacity-100 transition-opacity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  </a>
+                </div>
+                <div class="flex flex-wrap gap-1.5">${tagsHtml}</div>
+                <div>${summaryHtml}</div>
+              </div>
+              <div class="flex sm:flex-col items-center justify-end gap-1.5 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0" style="border-color: var(--border-color);">
+                <button type="button" data-fav-id="${s.id}" title="Yêu thích" class="p-2 rounded-xl surface-2 hover:opacity-80 cursor-pointer" style="color: ${s.favorite ? 'var(--fav-color)' : 'var(--text-muted)'};">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${s.favorite ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </button>
+                <button type="button" data-copy-url="${escapeHtml(safeUrl)}" title="Sao chép link" class="p-2 rounded-xl surface-2 hover:opacity-80 cursor-pointer" style="color: var(--text-secondary);">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+                <button type="button" data-edit-id="${s.id}" title="Chỉnh sửa" class="p-2 rounded-xl surface-2 hover:opacity-80 cursor-pointer" style="color: var(--text-secondary);">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                </button>
+                <button type="button" data-delete-id="${s.id}" title="Xóa" class="p-2 rounded-xl surface-2 hover:opacity-80 cursor-pointer text-rose-500">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                </button>
+              </div>
+            </article>
+          `;
+        }
+
+        // Default Grid Card
+        return `
+          <article class="surface story-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 h-full">
+            <div class="space-y-3">
+              <!-- Top badges row -->
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider" style="${ratingBadgeStyle}">${escapeHtml(s.rating)}</span>
+                  <span class="text-[11px] font-medium px-2 py-0.5 rounded-full surface-2" title="${tier.label}" style="color: var(--text-secondary);">${formatNumber(s.wordCount)} từ</span>
+                  <span class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full" style="background: ${st.bg}; color: ${st.color};">${st.icon}${st.label}</span>
+                </div>
+                <button type="button" data-fav-id="${s.id}" title="${s.favorite ? 'Bỏ yêu thích' : 'Thêm vào yêu thích'}" class="p-1.5 rounded-xl hover:opacity-80 cursor-pointer shrink-0 transition-transform active:scale-90" style="color: ${s.favorite ? 'var(--fav-color)' : 'var(--text-muted)'};">
+                  <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="${s.favorite ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </button>
+              </div>
+
+              <!-- Bold Clickable Title Link -->
+              <div>
+                <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="story-link text-base font-bold leading-snug inline-flex items-start gap-1.5 group">
+                  <span>${escapeHtml(s.title)}</span>
+                  <svg class="w-3.5 h-3.5 mt-1 shrink-0 opacity-45 group-hover:opacity-100 transition-opacity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </div>
+
+              <!-- Tags below Title -->
+              <div class="flex flex-wrap gap-1.5">${tagsHtml}</div>
+
+              <!-- Summary below Tags -->
+              <div>${summaryHtml}</div>
+            </div>
+
+            <!-- Card Footer Actions -->
+            <div class="pt-3 mt-1 border-t flex items-center justify-between gap-2" style="border-color: var(--border-color);">
+              <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl transition-colors" style="background: var(--accent-soft); color: var(--accent-text);">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Mở link
+              </a>
+              <div class="flex items-center gap-1">
+                <button type="button" data-copy-url="${escapeHtml(safeUrl)}" title="Sao chép link" class="p-1.5 rounded-lg surface-2 hover:opacity-80 cursor-pointer" style="color: var(--text-secondary);">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+                <button type="button" data-edit-id="${s.id}" title="Chỉnh sửa" class="p-1.5 rounded-lg surface-2 hover:opacity-80 cursor-pointer" style="color: var(--text-secondary);">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                </button>
+                <button type="button" data-delete-id="${s.id}" title="Xóa" class="p-1.5 rounded-lg surface-2 hover:opacity-80 cursor-pointer text-rose-500">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Attach card events
+      container.querySelectorAll('[data-fav-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = stories.find(x => x.id === btn.dataset.favId);
+          if (!item) return;
+          item.favorite = !item.favorite;
+          saveStories();
+          renderStories();
+          showToast(item.favorite ? 'Đã thêm vào yêu thích!' : 'Đã bỏ yêu thích.');
+        });
+      });
+
+      container.querySelectorAll('[data-copy-url]').forEach(btn => {
+        btn.addEventListener('click', () => copyLink(btn.dataset.copyUrl));
+      });
+
+      container.querySelectorAll('[data-edit-id]').forEach(btn => {
+        btn.addEventListener('click', () => openModal(btn.dataset.editId));
+      });
+
+      container.querySelectorAll('[data-delete-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = stories.find(x => x.id === btn.dataset.deleteId);
+          if (!item) return;
+          openConfirm('Xóa truyện?', `Bạn có chắc muốn xóa "${item.title}" khỏi danh sách?`, () => {
+            stories = stories.filter(x => x.id !== item.id);
+            saveStories();
+            renderStories();
+            showToast('Đã xóa truyện!');
+          });
+        });
+      });
+
+      container.querySelectorAll('[data-tag-click]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          filters.tag = btn.dataset.tagClick;
+          renderStories();
+        });
+      });
+
+      container.querySelectorAll('[data-expand-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.expandId;
+          if (expandedSummaries.has(id)) expandedSummaries.delete(id);
+          else expandedSummaries.add(id);
+          renderStories();
+        });
+      });
+    }
+
+    // Modal Functions
+    function openModal(editId = null) {
+      const modal = document.getElementById('storyModal');
+      const form = document.getElementById('storyForm');
+      form.reset();
+
+      if (editId) {
+        const s = stories.find(x => x.id === editId);
+        if (!s) return;
+        document.getElementById('modalTitle').textContent = 'Chỉnh sửa truyện';
+        document.getElementById('storyId').value = s.id;
+        document.getElementById('inputTitle').value = s.title || '';
+        document.getElementById('inputUrl').value = s.url || '';
+        document.getElementById('inputRating').value = s.rating || 'General';
+        document.getElementById('inputWords').value = s.wordCount || 0;
+        document.getElementById('inputStatus').value = s.status || 'unread';
+        document.getElementById('inputFavorite').checked = Boolean(s.favorite);
+        document.getElementById('inputTags').value = (s.tags || []).join(', ');
+        document.getElementById('inputSummary').value = s.summary || '';
+      } else {
+        document.getElementById('modalTitle').textContent = 'Thêm truyện mới';
+        document.getElementById('storyId').value = '';
+        document.getElementById('inputRating').value = filters.rating === 'R18' ? 'R18' : 'General';
+        document.getElementById('inputWords').value = '';
+        document.getElementById('inputStatus').value = 'unread';
+      }
+
+      updateTierPreview();
+      modal.classList.remove('hidden');
+      setTimeout(() => document.getElementById('inputTitle').focus(), 50);
+    }
+
+    function closeModal() {
+      document.getElementById('storyModal').classList.add('hidden');
+    }
+
+    function updateTierPreview() {
+      const val = document.getElementById('inputWords').value;
+      const tier = getWordTier(val);
+      document.getElementById('tierPreview').textContent = `Mốc: ${tier.label}`;
+    }
+
+    function resetFilters() {
+      filters.rating = 'all';
+      filters.tier = 'all';
+      filters.status = 'all';
+      filters.search = '';
+      filters.tag = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('tagFilterSelect').value = '';
+      renderStories();
+    }
+
+    // Event Listeners Setup
+    document.addEventListener('DOMContentLoaded', () => {
+      // Init theme & mood
+      const savedTheme = localStorage.getItem(THEME_KEY) || 'light';
+      const savedMood = localStorage.getItem(MOOD_KEY) || 'pink';
+      applyTheme(savedTheme);
+      applyMood(savedMood);
+
+      // Load data & render
+      loadStories();
+      renderStories();
+
+      // Header toggles
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+      });
+
+      const moodPopover = document.getElementById('moodPopover');
+      const dataPopover = document.getElementById('dataPopover');
+
+      document.getElementById('moodBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        dataPopover.classList.add('hidden');
+        moodPopover.classList.toggle('hidden');
+      });
+
+      document.getElementById('dataBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        moodPopover.classList.add('hidden');
+        dataPopover.classList.toggle('hidden');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!moodPopover.contains(e.target)) moodPopover.classList.add('hidden');
+        if (!dataPopover.contains(e.target)) dataPopover.classList.add('hidden');
+      });
+
+      // Add Story buttons
+      document.getElementById('addStoryBtn').addEventListener('click', () => openModal());
+      document.getElementById('emptyAddBtn').addEventListener('click', () => openModal());
+
+      // Modal close & submit
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+      document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+      document.getElementById('inputWords').addEventListener('input', updateTierPreview);
+
+      document.getElementById('storyModal').addEventListener('click', (e) => {
+        if (e.target.id === 'storyModal') closeModal();
+      });
+
+      document.getElementById('storyForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('storyId').value;
+        const title = document.getElementById('inputTitle').value.trim();
+        const url = normalizeUrl(document.getElementById('inputUrl').value);
+        const rating = document.getElementById('inputRating').value;
+        const wordCount = Math.max(0, parseInt(document.getElementById('inputWords').value, 10) || 0);
+        const status = document.getElementById('inputStatus').value;
+        const favorite = document.getElementById('inputFavorite').checked;
+        const tags = document.getElementById('inputTags').value
+          .split(',')
+          .map(t => t.trim())
+          .filter(Boolean);
+        const summary = document.getElementById('inputSummary').value.trim();
+
+        if (!title || url === '#') {
+          showToast('Vui lòng nhập đầy đủ tên và link truyện.');
+          return;
+        }
+
+        if (id) {
+          const idx = stories.findIndex(x => x.id === id);
+          if (idx !== -1) {
+            stories[idx] = { ...stories[idx], title, url, rating, wordCount, status, favorite, tags, summary };
+            showToast('Đã cập nhật truyện!');
+          }
+        } else {
+          stories.unshift({
+            id: 'story-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+            title, url, rating, wordCount, status, favorite, tags, summary,
+            createdAt: Date.now()
+          });
+          showToast('Đã lưu truyện mới!');
+        }
+
+        saveStories();
+        closeModal();
+        renderStories();
+      });
+
+      // Confirm modal actions
+      document.getElementById('confirmCancelBtn').addEventListener('click', () => {
+        document.getElementById('confirmModal').classList.add('hidden');
+        confirmCallback = null;
+      });
+      document.getElementById('confirmOkBtn').addEventListener('click', () => {
+        document.getElementById('confirmModal').classList.add('hidden');
+        if (typeof confirmCallback === 'function') confirmCallback();
+        confirmCallback = null;
+      });
+
+      // Filter events
+      document.querySelectorAll('.rating-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          filters.rating = btn.dataset.rating;
+          renderStories();
+        });
+      });
+
+      document.querySelectorAll('.tier-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          filters.tier = btn.dataset.tier;
+          renderStories();
+        });
+      });
+
+      document.querySelectorAll('.status-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          filters.status = btn.dataset.status;
+          renderStories();
+        });
+      });
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        filters.search = e.target.value;
+        renderStories();
+      });
+
+      document.getElementById('tagFilterSelect').addEventListener('change', (e) => {
+        filters.tag = e.target.value;
+        renderStories();
+      });
+
+      document.getElementById('removeActiveTagBtn').addEventListener('click', () => {
+        filters.tag = '';
+        renderStories();
+      });
+
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        filters.sort = e.target.value;
+        renderStories();
+      });
+
+      document.getElementById('viewGridBtn').addEventListener('click', () => {
+        viewMode = 'grid';
+        renderStories();
+      });
+      document.getElementById('viewListBtn').addEventListener('click', () => {
+        viewMode = 'list';
+        renderStories();
+      });
+
+      document.getElementById('clearFiltersBtn').addEventListener('click', resetFilters);
+      document.getElementById('emptyClearBtn').addEventListener('click', resetFilters);
+
+      // Export JSON
+      document.getElementById('exportBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(stories, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `ichi-igo-studio-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        dataPopover.classList.add('hidden');
+        showToast('Đã xuất file sao lưu JSON!');
+      });
+
+      // Import JSON
+      document.getElementById('importInput').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const imported = JSON.parse(String(reader.result));
+            if (!Array.isArray(imported)) throw new Error('Invalid format');
+            stories = imported;
+            saveStories();
+            renderStories();
+            showToast(`Đã khôi phục ${stories.length} truyện!`);
+          } catch (err) {
+            showToast('File JSON không hợp lệ.');
+          }
+          dataPopover.classList.add('hidden');
+          e.target.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      // Clear all data
+      document.getElementById('clearAllBtn').addEventListener('click', () => {
+        dataPopover.classList.add('hidden');
+        openConfirm('Xóa toàn bộ dữ liệu?', 'Hành động này sẽ xóa tất cả truyện hiện có trên trình duyệt. Hãy sao lưu JSON trước nếu cần nhé.', () => {
+          stories = [];
+          saveStories();
+          renderStories();
+          showToast('Đã xóa toàn bộ dữ liệu.');
+        });
+      });
+
+      // Close modals with Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeModal();
+          document.getElementById('confirmModal').classList.add('hidden');
+          moodPopover.classList.add('hidden');
+          dataPopover.classList.add('hidden');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
